@@ -1,0 +1,8 @@
+[package]
+name = "SuiSphere"
+version = "0.1.0"
+
+[addresses]
+suisphere = "0x0"
+
+[dev-dependencies]

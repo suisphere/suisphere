@@ -1,0 +1,8 @@
+build/*
+.trace
+.coverage*
+*.ps1
+*.sh
+*.exe
+scripts
+

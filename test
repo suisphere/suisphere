@@ -1,0 +1,103 @@
+#!/bin/bash
+# test_suisphere.sh
+# Script para probar SuiSphere en DevNet con entrada interactiva
+
+set -e  # Detener en errores
+
+# === CONFIGURACIÓN ===
+PACKAGE_ID="0x4cff7d7181a85200ca2828a6bc74fa96980f6516837aa46ab13f0ded2fc3983c"
+# No cambies el PACKAGE_ID a menos que sea necesario
+
+echo "🎯 SuiSphere Test Script - DevNet"
+echo "📦 Package ID: $PACKAGE_ID"
+echo
+
+# === ENTRADA DE DATOS ===
+read -p "📌 Ingresa tu dirección Sui (0x...): " SENDER_ADDRESS
+SENDER_ADDRESS=$(echo "$SENDER_ADDRESS" | xargs)  # Trim espacios
+
+if [[ ! "$SENDER_ADDRESS" =~ ^0x[a-fA-F0-9]{64}$ ]]; then
+  echo "❌ Error: Dirección inválida. Debe ser un hexadecimal de 66 caracteres empezando con 0x."
+  exit 1
+fi
+
+echo
+read -p "📝 Ingresa el texto de tu publicación: " POST_CONTENT
+POST_CONTENT=$(echo "$POST_CONTENT" | xargs)
+if [ -z "$POST_CONTENT" ]; then
+  echo "❌ Error: El contenido del post no puede estar vacío."
+  exit 1
+fi
+
+echo
+read -p "🖼️  Ingresa la URL de la imagen (ej. https://i.imgur.com/abc123.jpg): " IMAGE_URL
+IMAGE_URL=$(echo "$IMAGE_URL" | xargs)
+if [ -z "$IMAGE_URL" ] || [[ ! "$IMAGE_URL" =~ ^https?:// ]]; then
+  echo "❌ Error: URL inválida. Debe empezar con http:// o https://"
+  exit 1
+fi
+
+# Precio fijo en SUI (puedes también hacerlo variable si quieres)
+PRICE=50000000  # 0.05 SUI en MIST
+GAS_BUDGET=10000000
+
+echo
+echo "🔍 Resumen de la publicación:"
+echo "   Dirección: $SENDER_ADDRESS"
+echo "   Contenido: \"$POST_CONTENT\""
+echo "   Imagen: $IMAGE_URL"
+echo "   Precio: $PRICE mist (0.05 SUI)"
+echo "   Gas budget: $GAS_BUDGET"
+echo
+
+# === PASO 1: Crear una publicación ===
+echo "📝 Creando publicación..."
+POST_RESULT=$(sui client call \
+  --package $PACKAGE_ID \
+  --module post \
+  --function create_post \
+  --args "\"$POST_CONTENT\"" "\"$IMAGE_URL\"" $PRICE \
+  --gas-budget $GAS_BUDGET \
+  --json)
+
+POST_OBJECT_ID=$(echo "$POST_RESULT" | jq -r '.effects.created[0].reference.objectId')
+
+if [ -z "$POST_OBJECT_ID" ] || [ "$POST_OBJECT_ID" = "null" ]; then
+  echo "❌ Error: No se pudo obtener el ID del objeto creado."
+  echo "Respuesta completa:"
+  echo "$POST_RESULT"
+  exit 1
+fi
+
+echo "✅ Post creado con ID: $POST_OBJECT_ID"
+
+# === PASO 2: Esperar un momento (sincronización) ===
+echo "⏳ Esperando 3 segundos para sincronización..."
+sleep 3
+
+# === PASO 3: Comprar el NFT del post ===
+echo "💸 Comprando NFT del post..."
+BUY_RESULT=$(sui client call \
+  --package $PACKAGE_ID \
+  --module post \
+  --function buy_nft_from_post \
+  --args "$POST_OBJECT_ID" \
+  --type-args '0x2::sui::SUI' \
+  --gas-budget $GAS_BUDGET \
+  --json)
+
+if echo "$BUY_RESULT" | jq -e '.effects.status.status == "success"' >/dev/null; then
+  echo "✅ ¡Compra realizada con éxito!"
+else
+  echo "❌ La compra falló."
+  echo "$BUY_RESULT"
+  exit 1
+fi
+
+# === PASO 4: Mostrar eventos recientes ===
+echo
+echo "📢 Últimos eventos del contrato:"
+sui client events --package $PACKAGE_ID --count 5
+
+echo
+echo "🎉 ¡Pruebas completadas exitosamente!"
