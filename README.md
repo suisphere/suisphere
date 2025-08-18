@@ -116,7 +116,7 @@ https://www.moveregistry.com/package/@pkg/suisphere
 Fernando Sosa 
 https://suisphere.com/
 sosafernandog@gmail.com
-spheresui@gmail.com
+info@suisphere.com
 
 
 🖥️ Frontend (próximamente)
