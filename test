@@ -5,7 +5,11 @@
 set -e  # Detener en errores
 
 # === CONFIGURACIÓN ===
-PACKAGE_ID="0x4cff7d7181a85200ca2828a6bc74fa96980f6516837aa46ab13f0ded2fc3983c"
+#TESTNET
+PACKAGE_ID="0x17bbad9cff239ecc78180af75768b6398716c83f47c07de447184cefb18a29f7"
+
+#DEVNET 
+#PACKAGE_ID="0x4cff7d7181a85200ca2828a6bc74fa96980f6516837aa46ab13f0ded2fc3983c"
 # No cambies el PACKAGE_ID a menos que sea necesario
 
 echo "🎯 SuiSphere Test Script - DevNet"

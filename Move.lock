@@ -54,3 +54,15 @@ chain-id = "e758ca0f"
 original-published-id = "0x4cff7d7181a85200ca2828a6bc74fa96980f6516837aa46ab13f0ded2fc3983c"
 latest-published-id = "0x4cff7d7181a85200ca2828a6bc74fa96980f6516837aa46ab13f0ded2fc3983c"
 published-version = "1"
+
+[env.testnet]
+chain-id = "4c78adac"
+original-published-id = "0xa2ceb96f31a888a4b3e85c4bb8bc37ed482d166b8e1863b4132ca5378c405cc0"
+latest-published-id = "0xa2ceb96f31a888a4b3e85c4bb8bc37ed482d166b8e1863b4132ca5378c405cc0"
+published-version = "1"
+
+[env.mainnet]
+chain-id = "35834a8a"
+original-published-id = "0x5319e093392a3111a855867539fc8f51ee589dbd90a7c5a0d78822aef01ad331"
+latest-published-id = "0x5319e093392a3111a855867539fc8f51ee589dbd90a7c5a0d78822aef01ad331"
+published-version = "1"

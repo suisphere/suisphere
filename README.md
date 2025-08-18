@@ -85,11 +85,38 @@ Sui Testnet
 ``` 
 
 
-#### Proyecto actualmente deployado en devnet 
+#### Devnet 
 
 https://devnet.suivision.xyz/package/0x4cff7d7181a85200ca2828a6bc74fa96980f6516837aa46ab13f0ded2fc3983c?tab=Transaction+Blocks 
 
+#### Testnet
 
+https://suiscan.xyz/testnet/object/0xa2ceb96f31a888a4b3e85c4bb8bc37ed482d166b8e1863b4132ca5378c405cc0/tx-blocks
+
+
+### Mainnet
+
+https://suiscan.xyz/mainnet/account/0xbc8e8e6bf6c157e9ab0d7337815afa3b04f1bf8cf73ae04f8724c60e43b0dc7a/portfolio
+
+
+#### Package 
+
+https://suivision.xyz/object/0x85145eaab6b913003a5076d389b1fb796fdc575625c9b0c57fa88774301d2356 
+
+
+#### Move Registry 
+
+
+https://www.moveregistry.com/package/@pkg/suisphere
+
+
+
+### Author/s
+
+Fernando Sosa 
+https://suisphere.com/
+sosafernandog@gmail.com
+spheresui@gmail.com
 
 
 🖥️ Frontend (próximamente)
